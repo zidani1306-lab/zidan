@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Klinik Sehat — Portal Staf</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Tailwind theme extension
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: {
+              50: '#f0fdf4', 100: '#dcfce7', 200: '#bbf7d0', 300: '#86efac', 400: '#4ade80', 500: '#22c55e',
+              600: '#16a34a', 700: '#15803d', 800: '#166534', 900: '#14532d'
+            },
+            mint: '#2dd4bf',
+            skyish: '#38bdf8'
+          },
+          boxShadow: {
+            glow: '0 8px 30px rgba(56, 189, 248, .25)'
+          },
+          keyframes: {
+            float: { '0%,100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-8px)' } },
+            fadeInUp: { '0%': { opacity: 0, transform: 'translateY(16px)' }, '100%': { opacity: 1, transform: 'translateY(0)' } },
+            pulseRing: {
+              '0%': { boxShadow: '0 0 0 0 rgba(34,197,94,.45)' },
+              '80%': { boxShadow: '0 0 0 18px rgba(34,197,94,0)' },
+              '100%': { boxShadow: '0 0 0 0 rgba(34,197,94,0)' }
+            }
+          },
+          animation: {
+            float: 'float 6s ease-in-out infinite',
+            fadeInUp: 'fadeInUp .7s ease-out forwards',
+            pulseRing: 'pulseRing 2s cubic-bezier(0, 0, 0.2, 1) infinite'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .noise { position: fixed; inset: 0; pointer-events: none; opacity: .06; mix-blend-mode: multiply;
+      background-image: url('data:image/svg+xml;utf8,\
+        <svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">\
+          <filter id="n">\
+            <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="4" />\
+            <feColorMatrix type="saturate" values="0"/>\
+          </filter>\
+          <rect width="100%" height="100%" filter="url(%23n)"/>\
+        </svg>'); }
+  </style>
+</head>
+
+<body class="min-h-screen bg-gradient-to-br from-primary-50 via-white to-sky-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-900 text-slate-800 dark:text-slate-100">
+  <!-- Background accents -->
+  <div aria-hidden class="pointer-events-none fixed inset-0 overflow-hidden">
+    <div class="absolute -top-24 -left-24 h-80 w-80 rounded-full bg-primary-200/40 blur-3xl"></div>
+    <div class="absolute -bottom-24 -right-24 h-96 w-96 rounded-full bg-skyish/30 blur-3xl"></div>
+  </div>
+  <div class="noise"></div>
+
+  <!-- Header -->
+  <header class="relative z-10 border-b border-slate-200/60 bg-white/70 backdrop-blur dark:border-slate-800 dark:bg-slate-900/60">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4">
+      <div class="flex items-center gap-3">
+        <div class="grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br from-primary-500 to-mint text-white shadow-glow">
+          <!-- medical logo -->
+          <svg viewBox="0 0 24 24" class="h-6 w-6" fill="currentColor" aria-hidden="true">
+            <path d="M10.5 2.25a.75.75 0 0 0-.75.75v3H6.75a.75.75 0 0 0-.75.75v2.25c0 .414.336.75.75.75h3v3a.75.75 0 0 0 .75.75h2.25a.75.75 0 0 0 .75-.75v-3h3a.75.75 0 0 0 .75-.75V6.75a.75.75 0 0 0-.75-.75h-3v-3a.75.75 0 0 0-.75-.75h-2.25z"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-xl font-semibold tracking-wide">Klinik Sehat — Portal Staf</h1>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Akses aman untuk Dokter & Resepsionis</p>
+        </div>
+      </div>
+
+      <button id="themeToggle" class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/80 px-3 py-1.5 text-sm shadow-sm hover:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200" aria-label="Toggle tema gelap">
+        <span class="hidden md:inline">Tema</span>
+        <svg id="sun" viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor"><path d="M12 3.75a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-1.5 0V4.5A.75.75 0 0 1 12 3.75zM18.364 5.636a.75.75 0 0 1 1.06 1.06l-1.06 1.061a.75.75 0 1 1-1.06-1.061l1.06-1.06zM20.25 12a.75.75 0 0 1-.75.75h-1.5a.75.75 0 0 1 0-1.5H19.5a.75.75 0 0 1 .75.75zM6.636 6.697a.75.75 0 1 1-1.061-1.061l1.06-1.06a.75.75 0 0 1 1.061 1.06l-1.06 1.061zM12 18.75a.75.75 0 0 1 .75.75V21a.75.75 0 0 1-1.5 0v-1.5a.75.75 0 0 1 .75-.75zM4.5 12.75h1.5a.75.75 0 0 0 0-1.5H4.5a.75.75 0 0 0 0 1.5zM17.303 17.303a.75.75 0 0 1 0 1.06l-1.06 1.061a.75.75 0 1 1-1.061-1.06l1.061-1.061a.75.75 0 0 1 1.06 0zM7.757 17.303 6.697 18.364a.75.75 0 1 1-1.06-1.061l1.06-1.06a.75.75 0 0 1 1.06 1.06z"/><circle cx="12" cy="12" r="4"/></svg>
+        <svg id="moon" viewBox="0 0 24 24" class="hidden h-5 w-5" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="relative z-10 mx-auto max-w-7xl px-4 pt-10">
+    <div class="grid items-center gap-8 lg:grid-cols-2">
+      <div class="animate-fadeInUp">
+        <h2 class="text-2xl font-bold text-primary-800 dark:text-primary-200">Selamat Datang di Portal Staf</h2>
+        <p class="mt-2 max-w-xl text-slate-600 dark:text-slate-300">Masuk sebagai <span class="font-semibold">Dokter</span> atau <span class="font-semibold">Resepsionis</span>, dan kelola akun resepsionis melalui formulir pendaftaran khusus.</p>
+
+        <div class="mt-5 flex flex-wrap items-center gap-3 text-xs">
+          <span class="inline-flex items-center gap-2 rounded-full bg-primary-100 px-3 py-1 text-primary-800 ring-1 ring-primary-200">
+            <svg viewBox="0 0 24 24" class="h-4 w-4" fill="currentColor"><path d="M12 2l7 4v6c0 5-3.5 9-7 10-3.5-1-7-5-7-10V6l7-4z"/></svg>
+            Enkripsi Data
+          </span>
+          <span class="inline-flex items-center gap-2 rounded-full bg-sky-100 px-3 py-1 text-sky-900 ring-1 ring-sky-200">
+            <svg viewBox="0 0 24 24" class="h-4 w-4" fill="currentColor"><path d="M9 12l2 2 4-4 1.5 1.5L11 17 7.5 13.5 9 12z"/></svg>
+            Terverifikasi
+          </span>
+          <span class="inline-flex items-center gap-2 rounded-full bg-teal-100 px-3 py-1 text-teal-900 ring-1 ring-teal-200">
+            <svg viewBox="0 0 24 24" class="h-4 w-4" fill="currentColor"><path d="M3 13h2v-2H3v2zm4 0h14v-2H7v2z"/></svg>
+            Antrean Online
+          </span>
+        </div>
+      </div>
+
+      <!-- Decorative Card -->
+      <div class="relative hidden md:block">
+        <div class="mx-auto h-56 w-56 rounded-3xl bg-gradient-to-br from-primary-200 to-skyish/70 p-4 shadow-glow animate-float">
+          <svg viewBox="0 0 256 256" class="h-full w-full" fill="none">
+            <g stroke="rgb(21,128,61)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M72 48v40a32 32 0 0 1-64 0V48"/>
+              <path d="M216 160a32 32 0 1 1-32 32v-24a72 72 0 0 1-72 72h-8a72 72 0 0 1-72-72"/>
+              <path d="M72 88v16a72 72 0 0 0 72 72h8a72 72 0 0 0 72-72V88"/>
+              <circle cx="216" cy="160" r="24"/>
+            </g>
+          </svg>
+        </div>
+        <span class="absolute -right-2 top-3 rounded-full bg-primary-500 px-3 py-1 text-xs font-semibold text-white shadow-sm animate-pulseRing">Aman</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portal Cards: Login Dokter / Login Resepsionis / Daftar Resepsionis -->
+  <main class="relative z-10 mx-auto max-w-7xl px-4 py-10 lg:py-12">
+    <div class="grid gap-6 lg:grid-cols-3">
+      <!-- Login Dokter -->
+      <section class="rounded-3xl bg-white/80 p-6 shadow-xl ring-1 ring-slate-200/70 backdrop-blur dark:bg-slate-900/60">
+        <div class="mb-4 flex items-center justify-between">
+          <h3 class="text-lg font-semibold text-primary-800 dark:text-primary-200">Login Dokter</h3>
+          <span class="rounded-full bg-primary-100 px-2.5 py-1 text-xs text-primary-800">Dokter</span>
+        </div>
+        <form action="../login_dokter.php" method="POST" class="grid gap-4" novalidate>
+          <div>
+            <label for="username_dokter" class="mb-1 block text-sm font-medium">Username</label>
+            <input id="username_dokter" name="username" type="text" required autocomplete="username" placeholder="dr.budi" class="w-full rounded-xl border border-slate-200 bg-white/90 px-3 py-2 text-slate-800 placeholder:text-slate-500 outline-none focus:ring-2 focus:ring-primary-300 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100" />
+          </div>
+          <div>
+            <label for="password_dokter" class="mb-1 block text-sm font-medium">Password</label>
+            <div class="relative">
+              <input id="password_dokter" name="password" type="password" required autocomplete="current-password" placeholder="••••••••" class="w-full rounded-xl border border-slate-200 bg-white/90 px-3 py-2 pr-10 text-slate-800 placeholder:text-slate-500 outline-none focus:ring-2 focus:ring-primary-300 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100" />
+              <button type="button" class="pass-toggle absolute inset-y-0 right-2 my-auto grid h-8 w-8 place-items-center rounded-md bg-white/70 text-slate-700 hover:bg-white dark:bg-slate-700/60 dark:text-slate-200" data-target="password_dokter" aria-label="Tampilkan/Sembunyikan password">
+                <svg viewBox="0 0 24 24" class="eye-open h-5 w-5" fill="currentColor"><path d="M12 5c-7 0-10 7-10 7s3 7 10 7 10-7 10-7-3-7-10-7zm0 12a5 5 0 1 1 5-5 5.006 5.006 0 0 1-5 5z"/><circle cx="12" cy="12" r="2.5"/></svg>
+                <svg viewBox="0 0 24 24" class="eye-closed hidden h-5 w-5" fill="currentColor"><path d="M12 5c-3.86 0-6.86 1.86-8.92 4.03L2 8.95 1 10.36l2.08 1.5A12.7 12.7 0 0 0 2 12s3 7 10 7c3.01 0 5.44-.98 7.35-2.26l2.65 1.91 1-1.41-19-13.69L12 5z"/></svg>
+              </button>
+            </div>
+          </div>
+          <button type="submit" class="mt-1 inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-primary-600 to-mint px-5 py-2.5 font-semibold text-white shadow-lg shadow-primary-500/20 transition hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-primary-300">Masuk</button>
+        </form>
+      </section>
+
+      <!-- Login Resepsionis -->
+      <section class="rounded-3xl bg-white/80 p-6 shadow-xl ring-1 ring-slate-200/70 backdrop-blur dark:bg-slate-900/60">
+        <div class="mb-4 flex items-center justify-between">
+          <h3 class="text-lg font-semibold text-emerald-800 dark:text-primary-200">Login Resepsionis</h3>
+          <span class="rounded-full bg-mint/20 px-2.5 py-1 text-xs text-emerald-800 ring-1 ring-mint/40">Resepsionis</span>
+        </div>
+        <form action="php/login_resepsionis.php" method="POST" class="grid gap-4" novalidate>
+          <div>
+            <label for="username_resepsionis" class="mb-1 block text-sm font-medium">Username</label>
+            <input id="username_resepsionis" name="username" type="text" required autocomplete="username" placeholder="resi.ani" class="w-full rounded-xl border border-slate-200 bg-white/90 px-3 py-2 text-slate-800 placeholder:text-slate-500 outline-none focus:ring-2 focus:ring-primary-300 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100" />
+          </div>
+          <div>
+            <label for="password_resepsionis" class="mb-1 block text-sm font-medium">Password</label>
+            <div class="relative">
+              <input id="password_resepsionis" name="password" type="password" required autocomplete="current-password" placeholder="••••••••" class="w-full rounded-xl border border-slate-200 bg-white/90 px-3 py-2 pr-10 text-slate-800 placeholder:text-slate-500 outline-none focus:ring-2 focus:ring-primary-300 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100" />
+              <button type="button" class="pass-toggle absolute inset-y-0 right-2 my-auto grid h-8 w-8 place-items-center rounded-md bg-white/70 text-slate-700 hover:bg-white dark:bg-slate-700/60 dark:text-slate-200" data-target="password_resepsionis" aria-label="Tampilkan/Sembunyikan password">
+                <svg viewBox="0 0 24 24" class="eye-open h-5 w-5" fill="currentColor"><path d="M12 5c-7 0-10 7-10 7s3 7 10 7 10-7 10-7-3-7-10-7zm0 12a5 5 0 1 1 5-5 5.006 5.006 0 0 1-5 5z"/><circle cx="12" cy="12" r="2.5"/></svg>
+                <svg viewBox="0 0 24 24" class="eye-closed hidden h-5 w-5" fill="currentColor"><path d="M12 5c-3.86 0-6.86 1.86-8.92 4.03L2 8.95 1 10.36l2.08 1.5A12.7 12.7 0 0 0 2 12s3 7 10 7c3.01 0 5.44-.98 7.35-2.26l2.65 1.91 1-1.41-19-13.69L12 5z"/></svg>
+              </button>
+            </div>
+          </div>
+          <button type="submit" class="mt-1 inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-600 to-mint px-5 py-2.5 font-semibold text-white shadow-lg shadow-primary-500/20 transition hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-primary-300">Masuk</button>
+        </form>
+      </section>
+
+      <!-- Daftar Resepsionis -->
+      <section class="rounded-3xl bg-white/80 p-6 shadow-xl ring-1 ring-slate-200/70 backdrop-blur dark:bg-slate-900/60">
+        <div class="mb-4 flex items-center justify-between">
+          <h3 class="text-lg font-semibold text-sky-800 dark:text-primary-200">Daftar Resepsionis</h3>
+          <span class="rounded-full bg-skyish/15 px-2.5 py-1 text-xs text-sky-800 ring-1 ring-skyish/30">Akun Baru</span>
+        </div>
+        <form action="php/register_resepsionis.php" method="POST" class="grid gap-4" novalidate>
+          <div>
+            <label for="nama_resepsionis" class="mb-1 block text-sm font-medium">Nama Lengkap</label>
+            <input id="nama_resepsionis" name="nama" type="text" required maxlength="100" autocomplete="name" placeholder="Ani Wulandari" class="w-full rounded-xl border border-slate-200 bg-white/90 px-3 py-2 text-slate-800 placeholder:text-slate-500 outline-none focus:ring-2 focus:ring-skyish/40 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100" />
+          </div>
+          <div>
+            <label for="username_daftar" class="mb-1 block text-sm font-medium">Username</label>
+            <input id="username_daftar" name="username" type="text" required minlength="4" maxlength="30" pattern="[a-zA-Z0-9_.-]{4,30}" placeholder="resi.ani" class="w-full rounded-xl border border-slate-200 bg-white/90 px-3 py-2 text-slate-800 placeholder:text-slate-500 outline-none focus:ring-2 focus:ring-skyish/40 dark:border-slate-700 dark:bg-slate-800" />
+            <p class="mt-1 text-xs text-slate-500">Huruf/angka/titik/garis bawah. 4–30 karakter.</p>
+          </div>
+          <div>
+            <label for="email_daftar" class="mb-1 block text-sm font-medium">Email</label>
+            <input id="email_daftar" name="email" type="email" required autocomplete="email" placeholder="resepsionis@kliniksehat.id" class="w-full rounded-xl border border-slate-200 bg-white/90 px-3 py-2 text-slate-800 placeholder:text-slate-500 outline-none focus:ring-2 focus:ring-skyish/40 dark:border-slate-700 dark:bg-slate-800" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="password_daftar" class="mb-1 block text-sm font-medium">Password</label>
+              <input id="password_daftar" name="password" type="password" required minlength="8" autocomplete="new-password" placeholder="Minimal 8 karakter" class="w-full rounded-xl border border-slate-200 bg-white/90 px-3 py-2 text-slate-800 placeholder:text-slate-500 outline-none focus:ring-2 focus:ring-skyish/40 dark:border-slate-700 dark:bg-slate-800" />
+              <div class="mt-1 h-1 w-full overflow-hidden rounded bg-slate-200">
+                <div id="meter" class="h-1 w-1/6 bg-skyish transition-all"></div>
+              </div>
+              <p id="meterLabel" class="mt-1 text-xs text-slate-500">Kekuatan: Lemah</p>
+            </div>
+            <div>
+              <label for="konfirm_daftar" class="mb-1 block text-sm font-medium">Konfirmasi Password</label>
+              <input id="konfirm_daftar" name="password2" type="password" required minlength="8" autocomplete="new-password" placeholder="Ulangi password" class="w-full rounded-xl border border-slate-200 bg-white/90 px-3 py-2 text-slate-800 placeholder:text-slate-500 outline-none focus:ring-2 focus:ring-skyish/40 dark:border-slate-700 dark:bg-slate-800" />
+              <p id="matchHint" class="mt-1 text-xs">&nbsp;</p>
+            </div>
+          </div>
+          <div>
+            <label for="telp_daftar" class="mb-1 block text-sm font-medium">No. HP</label>
+            <input id="telp_daftar" name="nohp" type="tel" required pattern="[0-9+\- ]{6,20}" placeholder="08123456789" class="w-full rounded-xl border border-slate-200 bg-white/90 px-3 py-2 text-slate-800 placeholder:text-slate-500 outline-none focus:ring-2 focus:ring-skyish/40 dark:border-slate-700 dark:bg-slate-800" />
+          </div>
+          <div class="flex items-center gap-2">
+            <input id="setuju" type="checkbox" required class="h-4 w-4 rounded border-slate-300 text-primary-600 focus:ring-primary-500" />
+            <label for="setuju" class="text-sm">Saya menyetujui <a href="#" class="font-medium text-skyish hover:underline">Syarat & Kebijakan</a>.</label>
+          </div>
+          <button type="submit" class="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-skyish to-mint px-5 py-2.5 font-semibold text-white shadow-lg hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-skyish/40">Buat Akun</button>
+        </form>
+      </section>
+    </div>
+
+    <!-- Tips & Kontak -->
+    <div class="mt-8 grid gap-4 sm:grid-cols-2">
+      <div class="rounded-2xl bg-white/80 p-4 ring-1 ring-slate-200/70 backdrop-blur dark:bg-slate-900/60">
+        <div class="flex items-center gap-3">
+          <div class="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-primary-500 to-mint text-white shadow-glow">
+            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C7.03 2 3 6.03 3 11s4.03 9 9 9 9-4.03 9-9-4.03-9-9-9zm1 14h-2v-2h2v2zm1.07-7.75-.9.92C12.45 9.9 12 10.5 12 12h-2v-.5c0-1 .45-1.9 1.17-2.63l1.24-1.26a2 2 0 1 0-2.83-2.83A3.99 3.99 0 0 0 8 8.5V9H6v-.5a6 6 0 1 1 12 0 6 6 0 0 1-3 5.2V15h-2v-1.3a3.5 3.5 0 0 0 2-3.2 3.49 3.49 0 0 0-1.93-3.25z"/></svg>
+          </div>
+          <div>
+            <p class="text-sm font-semibold">Tips Keamanan</p>
+            <p class="text-sm text-slate-600 dark:text-slate-300">Gunakan password unik & aktifkan verifikasi 2 langkah.</p>
+          </div>
+        </div>
+      </div>
+      <div class="rounded-2xl bg-white/80 p-4 ring-1 ring-slate-200/70 backdrop-blur dark:bg-slate-900/60">
+        <div class="flex items-center gap-3">
+          <div class="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-primary-500 to-mint text-white shadow-glow">
+            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5a2 2 0 0 0-2 2v14l4-4h12a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2z"/></svg>
+          </div>
+          <div>
+            <p class="text-sm font-semibold">Jam Operasional</p>
+            <p class="text-sm text-slate-600 dark:text-slate-300">Senin–Sabtu 08.00–20.00 WIB</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="relative z-10 border-t border-slate-200/60 bg-white/70 py-6 text-center text-sm text-slate-600 backdrop-blur dark:border-slate-800 dark:bg-slate-900/60 dark:text-slate-300">
+    &copy; 2025 Klinik Sehat. Semua hak dilindungi.
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    // Theme toggle with localStorage
+    const themeBtn = document.getElementById('themeToggle');
+    const sun = document.getElementById('sun');
+    const moon = document.getElementById('moon');
+    const root = document.documentElement;
+    function applyTheme(mode){
+      if(mode==='dark'){ root.classList.add('dark'); sun.classList.add('hidden'); moon.classList.remove('hidden'); }
+      else { root.classList.remove('dark'); sun.classList.remove('hidden'); moon.classList.add('hidden'); }
+    }
+    const saved = localStorage.getItem('ks-theme');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    applyTheme(saved || (prefersDark ? 'dark' : 'light'));
+    themeBtn?.addEventListener('click', ()=>{
+      const next = root.classList.contains('dark') ? 'light' : 'dark';
+      localStorage.setItem('ks-theme', next); applyTheme(next);
+    });
+
+    // Generic password toggles
+    document.querySelectorAll('.pass-toggle').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const id = btn.getAttribute('data-target');
+        const input = document.getElementById(id);
+        if(!input) return;
+        const isPw = input.type === 'password';
+        input.type = isPw ? 'text' : 'password';
+        btn.querySelector('.eye-open')?.classList.toggle('hidden', !isPw);
+        btn.querySelector('.eye-closed')?.classList.toggle('hidden', isPw);
+      })
+    });
+
+    // Password strength meter (very simple heuristic)
+    const pwd = document.getElementById('password_daftar');
+    const meter = document.getElementById('meter');
+    const label = document.getElementById('meterLabel');
+    const match = document.getElementById('matchHint');
+    const confirmI = document.getElementById('konfirm_daftar');
+
+    function strengthScore(value){
+      let s=0; if(!value) return 0; // length
+      if(value.length>=8) s++; if(value.length>=12) s++;
+      if(/[a-z]/.test(value)) s++; if(/[A-Z]/.test(value)) s++;
+      if(/[0-9]/.test(value)) s++; if(/[^A-Za-z0-9]/.test(value)) s++;
+      return Math.min(s,6);
+    }
+
+    function updateMeter(){
+      const val = pwd?.value || '';
+      const score = strengthScore(val);
+      const width = ['0%','16%','33%','50%','66%','83%','100%'][score];
+      const texts = ['Lemah','Sangat Lemah','Lemah','Cukup','Baik','Kuat','Sangat Kuat'];
+      if(meter) meter.style.width = width;
+      if(label) label.textContent = 'Kekuatan: ' + texts[score];
+      if(confirmI){
+        if(confirmI.value.length){
+          const ok = confirmI.value === val;
+          match.textContent = ok ? 'Password cocok ✓' : 'Password tidak cocok';
+          match.className = 'mt-1 text-xs ' + (ok ? 'text-emerald-600' : 'text-rose-600');
+        } else { match.innerHTML = '&nbsp;'; }
+      }
+    }
+    pwd?.addEventListener('input', updateMeter);
+    confirmI?.addEventListener('input', updateMeter);
+    updateMeter();
+  </script>
+</body>
+</html>
